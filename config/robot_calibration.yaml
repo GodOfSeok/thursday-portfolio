@@ -1,0 +1,62 @@
+# 카메라 작업대 좌표(table, mm) ↔ 팔 받침 좌표 보정값 — Issue #9. spikes/robot_calib.py fit 이 쓴다.
+# 작업대 좌표는 config/camera_calibration.yaml 과 같음
+#   (D-16 12/03: 원점 = 사용자가 볼 때 매트 왼쪽 아래 (0, 0) = 2번 마커 모서리, x = 오른쪽,
+#    y = 로봇 쪽, 위에서 봐서 반시계).
+# x_mm · y_mm: 팔 받침 원점(URDF base_link) 위치, z_mm: 받침 원점 높이, forward_deg: 팔 앞 방향
+#   (작업대 +x 에서 +y 쪽으로 잰 각도), offsets_deg: URDF 각도 = 읽은 관절값 + 보정.
+# 모양은 app/skills/ik.py ArmMount · ArmCalib 와 같음. 팔이나 카메라를 옮기면 다시 보정.
+arms:
+  follower_1:
+    x_mm: 53.36
+    y_mm: 509.48
+    z_mm: -22.79
+    forward_deg: -91.082
+    table_y_is_left: true
+    offsets_deg:
+      shoulder_pan: 0.0
+      shoulder_lift: -8.785
+      elbow_flex: -4.76
+      wrist_flex: 4.167
+      wrist_roll: 0.0
+    stats:
+      fit:
+        points: 22
+        xy_mean_mm: 7.66
+        xy_max_mm: 15.13
+        z_mean_mm: 4.22
+        z_max_mm: 12.36
+      holdout:
+        points: 2
+        xy_mean_mm: 6.6
+        xy_max_mm: 8.78
+        z_mean_mm: 4.36
+        z_max_mm: 5.87
+      points_file: 20261208_110521_follower_1.json
+      date: 2026-12-08 11:09
+  follower_2:
+    x_mm: 529.87
+    y_mm: 523.57
+    z_mm: -33.86
+    forward_deg: -88.528
+    table_y_is_left: true
+    offsets_deg:
+      shoulder_pan: 0.0
+      shoulder_lift: 3.621
+      elbow_flex: -22.23
+      wrist_flex: 9.14
+      wrist_roll: 0.0
+    stats:
+      fit:
+        points: 19
+        xy_mean_mm: 7.17
+        xy_max_mm: 11.7
+        z_mean_mm: 2.84
+        z_max_mm: 8.83
+      holdout:
+        points: 2
+        xy_mean_mm: 9.39
+        xy_max_mm: 16.29
+        z_mean_mm: 6.52
+        z_max_mm: 9.7
+      points_file: 20261207_163454_nobox8_follower_2.json
+      date: 2026-12-07 16:45

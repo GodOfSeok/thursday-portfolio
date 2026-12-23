@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# 비밀 파일 (키는 OS 비밀 저장소에 둔다)
+.env
+.env.*
+!.env.example
+
+# 모델·데이터 (용량이 커서 저장소 밖에 둔다)
+# 내려받는 큰 모델(Whisper · LLM 등)은 막고, 우리가 학습한 작은 모델은 models/<이름>/ 에 올린다 (12/03 팀 결정)
+models/**/*.bin
+models/**/*.xml
+*.onnx
+*.pt
+*.pth
+*.safetensors
+!models/soma_seg/**
+data/raw/
+outputs/
+logs/
+
+# HP60C 제조사 SDK(독점 라이선스)와 시험 결과물
+spikes/hp60c/sdk_include/
+**/snapshots/
+spikes/camera_placement/*.svg
+*.obj
+*.exp
+*.lib
+*.def
+
+# IDE·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+._*
+
+/config/llm.local.txt
